@@ -1,0 +1,98 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: josm-plugin_contourmerge\n"
+"Language: da\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:45 src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:25
+msgid "Contour Merge"
+msgstr "Konturfletning"
+
+#. name
+#. icon name
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:47
+msgid "Merge the contour of an area with the contour of another area"
+msgstr "Flet konturen af et område med konturen af et andet område"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:50
+msgid "Contour Merge: Activate Mode"
+msgstr "Konturfletning: Aktivér tilstand"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:171
+msgid "Drag/drop: drag the way segment and drop it on a target segment"
+msgstr "Træk/slip: træk vejsegmentet og slip det på et målsegment"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:179
+msgid "Left-Click: deselect node"
+msgstr "Venstreklik: fravælg punkt"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:186
+msgid "Can''t select an isolated node"
+msgstr "Kan ikke vælge et isoleret punkt"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:189
+msgid "Left-Click: select node"
+msgstr "Venstreklik: vælg punkt"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:240 src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:263 src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:272
+msgid "Drag the way segment and drop it on a target segment"
+msgstr "Træk vejsegmentet og slip det på et målsegment"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:281
+msgid "Drop to align to the target segment"
+msgstr "Slip for at justere efter målsegmentet"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:320
+msgid "Left-Click: on node to select/unselect; Drag: drag way slice"
+msgstr "Venstreklik: på punkt for at vælge eller fravælge; Træk: træk vejstykke"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeModel.java:515
+msgid "Merging Contour"
+msgstr "Fletter kontur"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:18
+msgid "Deselect nodes after merging contours"
+msgstr "Fravælg punkter efter konturfletning"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:20
+msgid "Deselect nodes when leaving the contour merge mode"
+msgstr "Fravælg punkter, når konturfletningstilstanden forlades"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:26
+msgid "Settings for the contour merge plugin"
+msgstr "Indstillinger for konturfletnings-pluginet"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:33
+msgid "If checked, the selected nodes (orange crosses) are deselected after a successful merge"
+msgstr "Hvis markeret, fravælges de valgte punkter (orange krydser) efter en vellykket fletning"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:39
+msgid "If checked, the selected nodes (orange crosses) are deselected when you switch to another map mode"
+msgstr "Hvis markeret, fravælges de valgte punkter (orange krydser), når du skifter til en anden korttilstand"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:49
+msgid "Hint: press Escape in contour merge mode to deselect all nodes."
+msgstr "Tip: tryk på Escape i konturfletningstilstand for at fravælge alle punkter."
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/WaySlice.java:300
+#, java-format
+msgid "expected >= 3 nodes in a node list for a closed way, got {0} nodes"
+msgstr "forventede mindst 3 punkter i punktlisten for en lukket vej, fik {0} punkter"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/WaySlice.java:308
+#, java-format
+msgid "expected identical nodes at positions 0 and {0} in a closed way, got different nodes"
+msgstr "forventede identiske punkter på position 0 og {0} i en lukket vej, fik forskellige punkter"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/WaySlice.java:317
+#, java-format
+msgid "identified sequence of equal nodes in a node list, illegal sequence starts at position {0}"
+msgstr "fandt en sekvens af ens punkter i en punktliste, den ugyldige sekvens starter ved position {0}"
+
+#. Plugin description in the JAR manifest (read by the JOSM plugin manager)
+#, no-java-format
+msgid "Merges the contours of two areas"
+msgstr "Fletter konturerne af to områder"

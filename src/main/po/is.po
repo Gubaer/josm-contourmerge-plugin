@@ -1,0 +1,98 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: josm-plugin_contourmerge\n"
+"Language: is\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:45 src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:25
+msgid "Contour Merge"
+msgstr "Sameining útlína"
+
+#. name
+#. icon name
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:47
+msgid "Merge the contour of an area with the contour of another area"
+msgstr "Sameina útlínu svæðis við útlínu annars svæðis"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:50
+msgid "Contour Merge: Activate Mode"
+msgstr "Sameining útlína: Virkja ham"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:171
+msgid "Drag/drop: drag the way segment and drop it on a target segment"
+msgstr "Draga/sleppa: dragðu leiðarbútinn og slepptu honum á markbút"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:179
+msgid "Left-Click: deselect node"
+msgstr "Vinstrismella: afvelja hnút"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:186
+msgid "Can''t select an isolated node"
+msgstr "Ekki er hægt að velja einangraðan hnút"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:189
+msgid "Left-Click: select node"
+msgstr "Vinstrismella: velja hnút"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:240 src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:263 src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:272
+msgid "Drag the way segment and drop it on a target segment"
+msgstr "Dragðu leiðarbútinn og slepptu honum á markbút"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:281
+msgid "Drop to align to the target segment"
+msgstr "Slepptu til að jafna við markbútinn"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:320
+msgid "Left-Click: on node to select/unselect; Drag: drag way slice"
+msgstr "Vinstrismella: á hnút til að velja eða afvelja; Draga: draga leiðarhluta"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeModel.java:515
+msgid "Merging Contour"
+msgstr "Sameina útlínu"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:18
+msgid "Deselect nodes after merging contours"
+msgstr "Afvelja hnúta eftir sameiningu útlína"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:20
+msgid "Deselect nodes when leaving the contour merge mode"
+msgstr "Afvelja hnúta þegar farið er úr ham sameiningar útlína"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:26
+msgid "Settings for the contour merge plugin"
+msgstr "Stillingar fyrir viðbótina Sameining útlína"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:33
+msgid "If checked, the selected nodes (orange crosses) are deselected after a successful merge"
+msgstr "Ef hakað er við eru valdir hnútar (appelsínugulir krossar) afvaldir eftir vel heppnaða sameiningu"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:39
+msgid "If checked, the selected nodes (orange crosses) are deselected when you switch to another map mode"
+msgstr "Ef hakað er við eru valdir hnútar (appelsínugulir krossar) afvaldir þegar þú skiptir yfir í annan kortaham"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:49
+msgid "Hint: press Escape in contour merge mode to deselect all nodes."
+msgstr "Ábending: ýttu á Escape í ham sameiningar útlína til að afvelja alla hnúta."
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/WaySlice.java:300
+#, java-format
+msgid "expected >= 3 nodes in a node list for a closed way, got {0} nodes"
+msgstr "bjóst við að minnsta kosti 3 hnútum í hnútalista lokaðrar leiðar, fékk {0} hnúta"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/WaySlice.java:308
+#, java-format
+msgid "expected identical nodes at positions 0 and {0} in a closed way, got different nodes"
+msgstr "bjóst við eins hnútum í stöðu 0 og {0} í lokaðri leið, fékk ólíka hnúta"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/WaySlice.java:317
+#, java-format
+msgid "identified sequence of equal nodes in a node list, illegal sequence starts at position {0}"
+msgstr "fann röð jafnra hnúta í hnútalista, ógilda röðin hefst í stöðu {0}"
+
+#. Plugin description in the JAR manifest (read by the JOSM plugin manager)
+#, no-java-format
+msgid "Merges the contours of two areas"
+msgstr "Sameinar útlínur tveggja svæða"

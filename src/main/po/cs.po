@@ -1,0 +1,98 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: josm-plugin_contourmerge\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:45 src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:25
+msgid "Contour Merge"
+msgstr "Slučování obrysů"
+
+#. name
+#. icon name
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:47
+msgid "Merge the contour of an area with the contour of another area"
+msgstr "Sloučit obrys plochy s obrysem jiné plochy"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:50
+msgid "Contour Merge: Activate Mode"
+msgstr "Slučování obrysů: aktivovat režim"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:171
+msgid "Drag/drop: drag the way segment and drop it on a target segment"
+msgstr "Táhnout/pustit: přetáhněte úsek cesty a pusťte jej na cílový úsek"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:179
+msgid "Left-Click: deselect node"
+msgstr "Levé kliknutí: zrušit výběr uzlu"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:186
+msgid "Can''t select an isolated node"
+msgstr "Nelze vybrat izolovaný uzel"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:189
+msgid "Left-Click: select node"
+msgstr "Levé kliknutí: vybrat uzel"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:240 src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:263 src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:272
+msgid "Drag the way segment and drop it on a target segment"
+msgstr "Přetáhněte úsek cesty a pusťte jej na cílový úsek"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:281
+msgid "Drop to align to the target segment"
+msgstr "Pusťte pro zarovnání k cílovému úseku"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:320
+msgid "Left-Click: on node to select/unselect; Drag: drag way slice"
+msgstr "Levé kliknutí: na uzel pro výběr nebo zrušení výběru; Tažení: přetáhnout část cesty"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeModel.java:515
+msgid "Merging Contour"
+msgstr "Slučování obrysu"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:18
+msgid "Deselect nodes after merging contours"
+msgstr "Zrušit výběr uzlů po sloučení obrysů"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:20
+msgid "Deselect nodes when leaving the contour merge mode"
+msgstr "Zrušit výběr uzlů při opuštění režimu slučování obrysů"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:26
+msgid "Settings for the contour merge plugin"
+msgstr "Nastavení zásuvného modulu slučování obrysů"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:33
+msgid "If checked, the selected nodes (orange crosses) are deselected after a successful merge"
+msgstr "Je-li zaškrtnuto, výběr vybraných uzlů (oranžové křížky) se po úspěšném sloučení zruší"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:39
+msgid "If checked, the selected nodes (orange crosses) are deselected when you switch to another map mode"
+msgstr "Je-li zaškrtnuto, výběr vybraných uzlů (oranžové křížky) se zruší při přepnutí do jiného režimu mapy"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:49
+msgid "Hint: press Escape in contour merge mode to deselect all nodes."
+msgstr "Tip: stisknutím klávesy Escape v režimu slučování obrysů zrušíte výběr všech uzlů."
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/WaySlice.java:300
+#, java-format
+msgid "expected >= 3 nodes in a node list for a closed way, got {0} nodes"
+msgstr "očekávány alespoň 3 uzly v seznamu uzlů uzavřené cesty, obdrženo uzlů: {0}"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/WaySlice.java:308
+#, java-format
+msgid "expected identical nodes at positions 0 and {0} in a closed way, got different nodes"
+msgstr "očekávány shodné uzly na pozicích 0 a {0} uzavřené cesty, obdrženy různé uzly"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/WaySlice.java:317
+#, java-format
+msgid "identified sequence of equal nodes in a node list, illegal sequence starts at position {0}"
+msgstr "v seznamu uzlů nalezena posloupnost stejných uzlů, neplatná posloupnost začíná na pozici {0}"
+
+#. Plugin description in the JAR manifest (read by the JOSM plugin manager)
+#, no-java-format
+msgid "Merges the contours of two areas"
+msgstr "Slučuje obrysy dvou ploch"

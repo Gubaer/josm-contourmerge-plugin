@@ -1,0 +1,98 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: josm-plugin_contourmerge\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:45 src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:25
+msgid "Contour Merge"
+msgstr "Scalanie konturów"
+
+#. name
+#. icon name
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:47
+msgid "Merge the contour of an area with the contour of another area"
+msgstr "Scal kontur obszaru z konturem innego obszaru"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:50
+msgid "Contour Merge: Activate Mode"
+msgstr "Scalanie konturów: włącz tryb"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:171
+msgid "Drag/drop: drag the way segment and drop it on a target segment"
+msgstr "Przeciągnij/upuść: przeciągnij odcinek linii i upuść go na odcinek docelowy"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:179
+msgid "Left-Click: deselect node"
+msgstr "Kliknięcie lewym przyciskiem: odznacz węzeł"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:186
+msgid "Can''t select an isolated node"
+msgstr "Nie można zaznaczyć odosobnionego węzła"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:189
+msgid "Left-Click: select node"
+msgstr "Kliknięcie lewym przyciskiem: zaznacz węzeł"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:240 src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:263 src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:272
+msgid "Drag the way segment and drop it on a target segment"
+msgstr "Przeciągnij odcinek linii i upuść go na odcinek docelowy"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:281
+msgid "Drop to align to the target segment"
+msgstr "Upuść, aby wyrównać do odcinka docelowego"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeMode.java:320
+msgid "Left-Click: on node to select/unselect; Drag: drag way slice"
+msgstr "Kliknięcie lewym przyciskiem: na węźle, aby go zaznaczyć lub odznaczyć; Przeciąganie: przeciągnij fragment linii"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergeModel.java:515
+msgid "Merging Contour"
+msgstr "Scalanie konturu"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:18
+msgid "Deselect nodes after merging contours"
+msgstr "Odznacz węzły po scaleniu konturów"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:20
+msgid "Deselect nodes when leaving the contour merge mode"
+msgstr "Odznacz węzły po wyjściu z trybu scalania konturów"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:26
+msgid "Settings for the contour merge plugin"
+msgstr "Ustawienia wtyczki scalania konturów"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:33
+msgid "If checked, the selected nodes (orange crosses) are deselected after a successful merge"
+msgstr "Jeśli zaznaczone, zaznaczone węzły (pomarańczowe krzyżyki) są odznaczane po udanym scaleniu"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:39
+msgid "If checked, the selected nodes (orange crosses) are deselected when you switch to another map mode"
+msgstr "Jeśli zaznaczone, zaznaczone węzły (pomarańczowe krzyżyki) są odznaczane po przełączeniu na inny tryb mapy"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/ContourMergePreferenceSetting.java:49
+msgid "Hint: press Escape in contour merge mode to deselect all nodes."
+msgstr "Wskazówka: naciśnij Escape w trybie scalania konturów, aby odznaczyć wszystkie węzły."
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/WaySlice.java:300
+#, java-format
+msgid "expected >= 3 nodes in a node list for a closed way, got {0} nodes"
+msgstr "oczekiwano co najmniej 3 węzłów na liście węzłów zamkniętej linii, otrzymano węzłów: {0}"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/WaySlice.java:308
+#, java-format
+msgid "expected identical nodes at positions 0 and {0} in a closed way, got different nodes"
+msgstr "oczekiwano identycznych węzłów na pozycjach 0 i {0} zamkniętej linii, otrzymano różne węzły"
+
+#: src/main/java/org/openstreetmap/josm/plugins/contourmerge/WaySlice.java:317
+#, java-format
+msgid "identified sequence of equal nodes in a node list, illegal sequence starts at position {0}"
+msgstr "wykryto ciąg identycznych węzłów na liście węzłów, nieprawidłowy ciąg zaczyna się na pozycji {0}"
+
+#. Plugin description in the JAR manifest (read by the JOSM plugin manager)
+#, no-java-format
+msgid "Merges the contours of two areas"
+msgstr "Scala kontury dwóch obszarów"
