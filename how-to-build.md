@@ -37,7 +37,10 @@ $ ./gradlew publishToGithubRelease
 Make sure the release exists and the `contourmerge.jar` is available for this
 release: [https://github.com/Gubaer/josm-contourmerge-plugin/releases]
 
+No update of the JOSM wiki is necessary. The entry for the plugin in
+[https://josm.openstreetmap.de/wiki/PluginsSource] links to the `contourmerge.jar`
+of the latest GitHub release:
 
-* Open [https://josm.openstreetmap.de/wiki/PluginsSource]
-* Edit the page and update the link to the `contourmerge.jar`
-
+```
+https://github.com/Gubaer/josm-contourmerge-plugin/releases/latest/download/contourmerge.jar
+```
