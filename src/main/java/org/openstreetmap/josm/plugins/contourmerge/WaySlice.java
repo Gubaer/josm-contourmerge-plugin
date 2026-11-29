@@ -315,7 +315,7 @@ public class WaySlice {
             if (nodes.get(i) == nodes.get(i - 1)) {
                 throw new DataIntegrityProblemException(tr(
                       "identified sequence of equal nodes in a node list, "
-                    + "illegal sequence starts a position {0}",
+                    + "illegal sequence starts at position {0}",
                     i - 1)
                 );
             }

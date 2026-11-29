@@ -168,7 +168,7 @@ public class ContourMergeMode extends MapMode
                     getMapView().setCursor(Cursor.getDefaultCursor());
                     model.setDragStartFeedbackWaySegment(null);
                 } else {
-                    showHelpText(tr("Drag/drop: drag the way segment an drop "
+                    showHelpText(tr("Drag/drop: drag the way segment and drop "
                             + "it on a target segment"));
                     getMapView().setCursor(Cursor.getPredefinedCursor(
                             Cursor.MOVE_CURSOR));
