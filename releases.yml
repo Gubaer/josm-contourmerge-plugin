@@ -1,4 +1,11 @@
 releases:
+  - label: v0.2.4
+    minJosmVersion: 18218
+    description: |
+      *Feature*: [JOSM #25039](https://josm.openstreetmap.de/ticket/25039) - selected nodes are deselected
+      after a merge and when leaving the contour merge mode (configurable); press Escape to deselect all
+      nodes; new preferences tab "Contour Merge"
+
   - label: v0.2.3
     minJosmVersion: 18218
     description: |
