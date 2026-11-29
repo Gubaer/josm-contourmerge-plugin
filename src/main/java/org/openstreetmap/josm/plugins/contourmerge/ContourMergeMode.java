@@ -10,6 +10,7 @@ import org.openstreetmap.josm.gui.MapView;
 import org.openstreetmap.josm.gui.help.HelpUtil;
 import org.openstreetmap.josm.gui.layer.Layer;
 import org.openstreetmap.josm.gui.layer.OsmDataLayer;
+import org.openstreetmap.josm.gui.util.KeyPressReleaseListener;
 import org.openstreetmap.josm.tools.ImageProvider;
 import org.openstreetmap.josm.tools.Shortcut;
 
@@ -29,7 +30,8 @@ import static org.openstreetmap.josm.tools.I18n.tr;
  * ContourMergeMode is the {@link MapMode} for merging the contours of
  * two areas.
  */
-public class ContourMergeMode extends MapMode {
+public class ContourMergeMode extends MapMode
+        implements KeyPressReleaseListener {
 
     @SuppressWarnings("unused")
     static private final Logger logger =
@@ -68,6 +70,7 @@ public class ContourMergeMode extends MapMode {
         super.enterMode();
         getMapView().addMouseListener(this);
         getMapView().addMouseMotionListener(this);
+        MainApplication.getMap().keyDetector.addKeyListener(this);
         ContourMergePlugin.setEnabled(true);
         getActiveModel().ifPresent(model -> {
             model.reset();
@@ -88,9 +91,13 @@ public class ContourMergeMode extends MapMode {
         super.exitMode();
         getMapView().removeMouseListener(this);
         getMapView().removeMouseMotionListener(this);
+        MainApplication.getMap().keyDetector.removeKeyListener(this);
         ContourMergePlugin.setEnabled(false);
         getActiveModel().ifPresent(model -> {
             model.reset();
+            if (ContourMergePreferences.CLEAR_SELECTION_ON_EXIT.get()) {
+                model.deselectAllNodes();
+            }
             /*
              * Restore the last selection, but remove primitives from the
              * selection which are not in the dataset anymore.
@@ -190,6 +197,22 @@ public class ContourMergeMode extends MapMode {
         });
     }
 
+    /* ----------------------------------------------------------------------*/
+    /* interface KeyPressReleaseListener                                     */
+    /* --------------------------------------------------------------------- */
+    @Override
+    public void doKeyPressed(KeyEvent e) {
+        if (! ContourMergePlugin.isEnabled()) return;
+        if (e.getKeyCode() != KeyEvent.VK_ESCAPE) return;
+        getActiveModel().ifPresent(model -> {
+            model.deselectAllNodes();
+            getMapView().repaint();
+        });
+    }
+
+    @Override
+    public void doKeyReleased(KeyEvent e) {/* ignore */}
+
     @Override
     public void mouseEntered(MouseEvent e) {/* ignore */}
     @Override
@@ -283,6 +306,10 @@ public class ContourMergeMode extends MapMode {
                 final Command cmd = model.buildContourAlignCommand();
                 if (cmd != null){
                     UndoRedoHandler.getInstance().add(cmd);
+                    if (ContourMergePreferences.CLEAR_SELECTION_AFTER_MERGE
+                            .get()) {
+                        model.deselectAllNodes();
+                    }
                 }
             }
 
