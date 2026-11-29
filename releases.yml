@@ -1,4 +1,12 @@
 releases:
+  - label: v0.2.5
+    minJosmVersion: 18218
+    description: |
+      *Feature*: the plugin is now translated into 27 languages. The translations are managed on
+      [Transifex](https://app.transifex.com/josm/josm/) (resource josm-plugin_contourmerge) and are open
+      for review.
+      *Minor*: dependency upgrades
+
   - label: v0.2.4
     minJosmVersion: 18218
     description: |
