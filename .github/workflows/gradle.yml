@@ -46,6 +46,12 @@ jobs:
       - name: Start virtual frame buffer
         if: ${{ matrix.platform == 'ubuntu-latest' }}
         run: Xvfb :19 -screen 0 1024x768x16 &
+      # uv runs the Python scripts that convert the .po translation files
+      # into JOSM's .lang format during the build
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.0
+      - name: Install Python dependencies
+        run: uv sync
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v5.0.2
       - name: Build with Gradle

@@ -13,3 +13,9 @@ github.env
 /src/test/resources/josm.home/cache
 /software/
 .direnv/
+
+# Python virtual environment created by uv
+/.venv/
+
+# don't commit the Transifex CLI binary
+/tx

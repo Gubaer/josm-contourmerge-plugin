@@ -1,0 +1,8 @@
+[main]
+host = https://app.transifex.com
+
+[o:josm:p:josm:r:josm-plugin_contourmerge]
+file_filter = src/main/po/<lang>.po
+source_file = build/i18n/josm-plugin_contourmerge.pot
+source_lang = en
+type = PO

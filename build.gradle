@@ -71,6 +71,79 @@ compileJava.dependsOn("downloadJosmJar")
 compileTestJava.dependsOn("downloadJosmJar")
 compileTestGroovy.dependsOn("downloadJosmJar")
 
+/**
+ * Extracts translatable strings from Java source files into a .pot template file.
+ * Requires xgettext (install with: sudo apt install gettext).
+ */
+tasks.register('generatePot', Exec) {
+    group = 'i18n'
+    description = 'Extracts translatable strings from Java sources into build/i18n/josm-plugin_contourmerge.pot'
+    inputs.files(fileTree('src/main/java').include('**/*.java'))
+    inputs.property("plugin.description", project.property("plugin.description"))
+    outputs.file('build/i18n/josm-plugin_contourmerge.pot')
+    doFirst {
+        file('build/i18n').mkdirs()
+        file('build/i18n/josm-plugin_contourmerge.pot').delete()
+    }
+    commandLine 'bash', '-c',
+        'find src/main/java -name "*.java" | xgettext ' +
+        '--language=Java ' +
+        '--from-code=UTF-8 ' +
+        '--keyword=tr:1 ' +
+        '--keyword=trn:1,2 ' +
+        '--keyword=trc:2c,1 ' +
+        '--add-comments ' +
+        '--sort-by-file ' +
+        '--package-name=josm-plugin_contourmerge ' +
+        '--files-from=- ' +
+        "--output=${projectDir}/build/i18n/josm-plugin_contourmerge.pot"
+    doLast {
+        // The plugin description in gradle.properties isn't scanned by xgettext,
+        // so we append it manually so that Transifex picks it up for translation.
+        def desc = project.property("plugin.description")
+        file("build/i18n/josm-plugin_contourmerge.pot") << """
+#. Plugin description in the JAR manifest (read by the JOSM plugin manager)
+#, no-java-format
+msgid "${desc}"
+msgstr ""
+"""
+    }
+}
+
+/**
+ * Converts .po translation files to JOSM's .lang binary format.
+ * Requires uv (see how-to-build.md).
+ */
+tasks.register('generateLangFiles', Exec) {
+    group = 'i18n'
+    description = 'Converts .po translation files to JOSM .lang binary format'
+    inputs.dir("src/main/po").optional()
+    outputs.dir("build/i18n/data")
+    onlyIf { fileTree('src/main/po').include('*.po').files.size() > 0 }
+    commandLine 'uv', 'run', 'python',
+        "${projectDir}/scripts/po_to_lang.py",
+        '--po-dir', "${projectDir}/src/main/po",
+        '--output-dir', "${projectDir}/build/i18n/data"
+}
+
+/**
+ * Extracts translated Plugin-Description strings from .po files into a JSON map.
+ * The output is used by the jar task to populate xx_Plugin-Description manifest attributes.
+ */
+tasks.register('extractPluginDescriptions', Exec) {
+    group = 'i18n'
+    description = 'Extracts translated Plugin-Descriptions from .po files into build/i18n/plugin_descriptions.json'
+    inputs.dir("src/main/po").optional()
+    inputs.property("plugin.description", project.property("plugin.description"))
+    outputs.file("build/i18n/plugin_descriptions.json")
+    onlyIf { fileTree('src/main/po').include('*.po').files.size() > 0 }
+    commandLine 'uv', 'run', 'python',
+        "${projectDir}/scripts/extract_plugin_descriptions.py",
+        '--po-dir', "${projectDir}/src/main/po",
+        '--description', project.property("plugin.description"),
+        '--output', "${projectDir}/build/i18n/plugin_descriptions.json"
+}
+
 tasks.named('jar') {
     archiveVersion = ""
     configurations.packIntoJar.each { dep ->
@@ -84,6 +157,14 @@ tasks.named('jar') {
         }
     }
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    // include generated .lang translation files
+    from("build/i18n/data") {
+        into("data")
+        include("*.lang")
+    }
+    dependsOn('generateLangFiles')
+    dependsOn('extractPluginDescriptions')
 
     manifest {
         attributes("Plugin-Class": project.property("plugin.class"))
@@ -105,6 +186,20 @@ tasks.named('jar') {
             } else {
                 final downloadUrl = new URL("https://github.com/${project.property('github.user')}/josm-contourmerge-plugin/releases/download/${label}/contourmerge.jar")
                 attributes((key): "${label};${downloadUrl}")
+            }
+        }
+    }
+
+    // Add the translated plugin descriptions at execution time. The JSON file
+    // is written by extractPluginDescriptions, which runs after the build has
+    // been configured, so it doesn't exist yet when the manifest block above
+    // is evaluated in a clean build.
+    final descFile = file("build/i18n/plugin_descriptions.json")
+    inputs.files(descFile).optional()
+    doFirst {
+        if (descFile.exists()) {
+            new groovy.json.JsonSlurper().parse(descFile).each { lang, desc ->
+                manifest.attributes(("${lang}_Plugin-Description".toString()): desc)
             }
         }
     }
