@@ -3,15 +3,15 @@ plugins {
     id 'java'
 }
 
-group 'org.openstreetmap.josm'
+group = 'org.openstreetmap.josm'
 
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    implementation group: 'org.apache.groovy', name: 'groovy', version: project.property('groovy_version')
-    implementation group: 'com.fasterxml.jackson.dataformat', name: 'jackson-dataformat-yaml', version: project.property('jackson_version')
-    implementation group: 'com.squareup.okhttp3', name: 'okhttp', version: project.property('okhttp3_version')
+    implementation "org.apache.groovy:groovy:${groovy_version}"
+    implementation "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:${jackson_version}"
+    implementation "com.squareup.okhttp3:okhttp:${okhttp3_version}"
     implementation gradleApi()
 }
